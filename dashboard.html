@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — SkillForge AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dashboard-body">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="sidebar-logo">
+                <i class="fas fa-bolt"></i>
+                <span class="sidebar-logo-text">SkillForge <span class="logo-ai">AI</span></span>
+            </a>
+            <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse sidebar">
+                <i class="fas fa-angles-left"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="sidebar-label">Main</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item active">
+                    <a href="dashboard.html">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <div class="sidebar-tooltip">Dashboard</div>
+                </li>
+                <li class="sidebar-item">
+                    <a href="courses.html">
+                        <i class="fas fa-book-open"></i>
+                        <span>Course Library</span>
+                    </a>
+                    <div class="sidebar-tooltip">Course Library</div>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#">
+                        <i class="fas fa-play-circle"></i>
+                        <span>My Learning</span>
+                    </a>
+                    <div class="sidebar-tooltip">My Learning</div>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Materials</span>
+                    </a>
+                    <div class="sidebar-tooltip">Materials</div>
+                </li>
+            </ul>
+
+            <div class="sidebar-label">Support</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="placement.html">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Placement</span>
+                    </a>
+                    <div class="sidebar-tooltip">Placement</div>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Assistant</span>
+                    </a>
+                    <div class="sidebar-tooltip">AI Assistant</div>
+                </li>
+            </ul>
+
+            <div class="sidebar-label">Account</div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="#">
+                        <i class="fas fa-user"></i>
+                        <span>Profile</span>
+                    </a>
+                    <div class="sidebar-tooltip">Profile</div>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                    <div class="sidebar-tooltip">Settings</div>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="dark-mode-toggle" id="darkModeToggle">
+                <i class="fas fa-moon"></i>
+                <span>Dark Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ========== SIDEBAR OVERLAY (Mobile) ========== -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ========== MAIN WRAPPER ========== -->
+    <div class="main-wrapper">
+
+        <!-- ========== TOPBAR ========== -->
+        <header class="topbar">
+            <button class="topbar-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search courses, topics, materials..." id="dashboardSearch">
+            </div>
+
+            <div class="topbar-actions">
+                <!-- Notifications -->
+                <div class="notification-wrapper">
+                    <button class="notification-btn" id="notificationBtn" aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notifBadge">3</span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-dropdown-header">
+                            <h4>Notifications</h4>
+                            <a href="#">Mark all read</a>
+                        </div>
+                        <div class="notification-list" id="notificationList"></div>
+                    </div>
+                </div>
+
+                <!-- Profile -->
+                <div class="profile-wrapper">
+                    <button class="profile-btn" id="profileBtn">
+                        <div class="profile-avatar" id="profileAvatar">S</div>
+                        <div class="profile-info">
+                            <span class="profile-name" id="profileName">Student</span>
+                            <span class="profile-role" id="profileRole">CSE Student</span>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="profile-dropdown-header">
+                            <div class="profile-avatar" id="profileAvatarLg">S</div>
+                            <h4 id="profileDropdownName">Student</h4>
+                            <p id="profileDropdownEmail">student@email.com</p>
+                        </div>
+                        <div class="profile-dropdown-menu">
+                            <a href="#"><i class="fas fa-user"></i> View Profile</a>
+                            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#"><i class="fas fa-bookmark"></i> Saved Courses</a>
+                            <div class="profile-dropdown-divider"></div>
+                            <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ========== DASHBOARD CONTENT ========== -->
+        <main class="main-content">
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+
+                <!-- AI Welcome Card -->
+                <div class="dash-card welcome-card animate-in">
+                    <div class="welcome-card-content">
+                        <div class="welcome-text">
+                            <h2 id="welcomeGreeting">Good Morning, Student! 👋</h2>
+                            <p id="welcomeSubtext">Continue your journey in Computer Science</p>
+                            <div class="welcome-ai-box">
+                                <div class="welcome-ai-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="welcome-ai-info">
+                                    <span>AI Suggestion</span>
+                                    <strong id="aiSuggestionText">Continue Data Structures & Algorithms</strong>
+                                </div>
+                                <button class="btn-resume" onclick="window.location.href='courses.html'">Resume Learning</button>
+                            </div>
+                        </div>
+                        <div class="welcome-stats">
+                            <div class="welcome-stat">
+                                <span class="welcome-stat-number" id="statCourses">5</span>
+                                <span class="welcome-stat-label">Enrolled</span>
+                            </div>
+                            <div class="welcome-stat">
+                                <span class="welcome-stat-number" id="statHours">48</span>
+                                <span class="welcome-stat-label">Hours</span>
+                            </div>
+                            <div class="welcome-stat">
+                                <span class="welcome-stat-number" id="statStreak">7 🔥</span>
+                                <span class="welcome-stat-label">Streak</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continue Learning -->
+                <div class="dash-card continue-learning animate-in animate-in-delay-1">
+                    <div class="dash-card-header">
+                        <h3>Continue Learning</h3>
+                        <a href="courses.html">View All</a>
+                    </div>
+                    <div class="dash-card-body">
+                        <div class="continue-course" id="continueCourse">
+                            <div class="continue-course-thumb">
+                                <img src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=400&q=80" alt="DSA Course">
+                            </div>
+                            <div class="continue-course-info">
+                                <h4>Data Structures & Algorithms</h4>
+                                <span class="continue-course-chapter">Chapter 8: Binary Trees</span>
+                                <div class="continue-progress-bar">
+                                    <div class="continue-progress-fill" style="width: 0%" data-width="72"></div>
+                                </div>
+                                <div class="continue-progress-row">
+                                    <span class="continue-progress-text">72% Complete</span>
+                                    <span class="continue-last-access">Last accessed 2h ago</span>
+                                </div>
+                                <button class="btn-resume-course" onclick="window.location.href='courses.html'">
+                                    <i class="fas fa-play"></i>
+                                    Resume
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="dash-card quick-actions animate-in animate-in-delay-2">
+                    <div class="dash-card-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="dash-card-body">
+                        <div class="quick-actions-grid">
+                            <a href="#" class="quick-action-card">
+                                <div class="quick-action-icon blue">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <span>View PDFs</span>
+                            </a>
+                            <a href="#" class="quick-action-card">
+                                <div class="quick-action-icon purple">
+                                    <i class="fas fa-play-circle"></i>
+                                </div>
+                                <span>Watch Videos</span>
+                            </a>
+                            <a href="#" class="quick-action-card">
+                                <div class="quick-action-icon green">
+                                    <i class="fas fa-clipboard-question"></i>
+                                </div>
+                                <span>Practice</span>
+                            </a>
+                            <a href="#" class="quick-action-card">
+                                <div class="quick-action-icon orange">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <span>Ask AI</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommended Courses -->
+                <div class="dash-card recommended-courses animate-in animate-in-delay-3">
+                    <div class="dash-card-header">
+                        <h3>Recommended for You</h3>
+                        <a href="courses.html">See All</a>
+                    </div>
+                    <div class="dash-card-body">
+                        <div class="recommended-scroll" id="recommendedScroll"></div>
+                    </div>
+                </div>
+
+                <!-- Learning Analytics -->
+                <div class="dash-card analytics-card animate-in animate-in-delay-4">
+                    <div class="dash-card-header">
+                        <h3>Learning Analytics</h3>
+                    </div>
+                    <div class="dash-card-body">
+                        <div class="analytics-stats">
+                            <div class="analytics-stat">
+                                <div class="analytics-circle">
+                                    <svg viewBox="0 0 56 56">
+                                        <circle class="bg-circle" cx="28" cy="28" r="25"></circle>
+                                        <circle class="progress-circle-bar" cx="28" cy="28" r="25" data-percent="65"></circle>
+                                    </svg>
+                                    <span class="analytics-circle-text">65%</span>
+                                </div>
+                                <div class="analytics-info">
+                                    <h4>Courses Completed</h4>
+                                    <p>13 of 20 courses</p>
+                                </div>
+                            </div>
+                            <div class="analytics-stat">
+                                <div class="analytics-circle">
+                                    <svg viewBox="0 0 56 56">
+                                        <circle class="bg-circle" cx="28" cy="28" r="25"></circle>
+                                        <circle class="progress-circle-bar green" cx="28" cy="28" r="25" data-percent="78"></circle>
+                                    </svg>
+                                    <span class="analytics-circle-text">48h</span>
+                                </div>
+                                <div class="analytics-info">
+                                    <h4>Hours Studied</h4>
+                                    <p>This month</p>
+                                </div>
+                            </div>
+                            <div class="analytics-stat">
+                                <div class="analytics-circle">
+                                    <svg viewBox="0 0 56 56">
+                                        <circle class="bg-circle" cx="28" cy="28" r="25"></circle>
+                                        <circle class="progress-circle-bar orange" cx="28" cy="28" r="25" data-percent="50"></circle>
+                                    </svg>
+                                    <span class="analytics-circle-text">7🔥</span>
+                                </div>
+                                <div class="analytics-info">
+                                    <h4>Current Streak</h4>
+                                    <p>Personal best: 14 days</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="weekly-chart" id="weeklyChart">
+                            <div class="weekly-bar"><div class="weekly-bar-fill" data-height="40"></div><span>Mon</span></div>
+                            <div class="weekly-bar"><div class="weekly-bar-fill" data-height="65"></div><span>Tue</span></div>
+                            <div class="weekly-bar"><div class="weekly-bar-fill" data-height="30"></div><span>Wed</span></div>
+                            <div class="weekly-bar"><div class="weekly-bar-fill" data-height="80"></div><span>Thu</span></div>
+                            <div class="weekly-bar"><div class="weekly-bar-fill" data-height="55"></div><span>Fri</span></div>
+                            <div class="weekly-bar"><div class="weekly-bar-fill" data-height="90"></div><span>Sat</span></div>
+                            <div class="weekly-bar"><div class="weekly-bar-fill today" data-height="50"></div><span>Sun</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dash-card recent-activity animate-in animate-in-delay-5">
+                    <div class="dash-card-header">
+                        <h3>Recent Activity</h3>
+                        <a href="#">View All</a>
+                    </div>
+                    <div class="dash-card-body">
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon blue">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div class="activity-text">
+                                    <h5>Binary Trees — Lecture 12</h5>
+                                    <p>2 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon green">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="activity-text">
+                                    <h5>Completed: Arrays Quiz</h5>
+                                    <p>5 hours ago · Score: 92%</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon purple">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <div class="activity-text">
+                                    <h5>Downloaded: DSA Notes.pdf</h5>
+                                    <p>Yesterday</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon orange">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="activity-text">
+                                    <h5>AI Chat: Recursion doubts</h5>
+                                    <p>Yesterday</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon blue">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div class="activity-text">
+                                    <h5>Linked Lists — Lecture 8</h5>
+                                    <p>2 days ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Panel -->
+                <div class="dash-card notifications-panel animate-in animate-in-delay-6">
+                    <div class="dash-card-header">
+                        <h3>Notifications</h3>
+                        <a href="#">See All</a>
+                    </div>
+                    <div class="dash-card-body">
+                        <div class="notif-list">
+                            <div class="notif-item">
+                                <div class="notif-item-icon blue">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="notif-item-text">
+                                    <h5>New Course: Advanced ML</h5>
+                                    <p>Machine Learning Advanced is now available</p>
+                                </div>
+                            </div>
+                            <div class="notif-item">
+                                <div class="notif-item-icon green">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <div class="notif-item-text">
+                                    <h5>TCS Hiring Drive</h5>
+                                    <p>Apply before Dec 30 — Eligibility: All streams</p>
+                                </div>
+                            </div>
+                            <div class="notif-item">
+                                <div class="notif-item-icon orange">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <div class="notif-item-text">
+                                    <h5>7-Day Streak! 🎉</h5>
+                                    <p>You're on fire! Keep the momentum going</p>
+                                </div>
+                            </div>
+                            <div class="notif-item">
+                                <div class="notif-item-icon purple">
+                                    <i class="fas fa-bell"></i>
+                                </div>
+                                <div class="notif-item-text">
+                                    <h5>Quiz Reminder</h5>
+                                    <p>Binary Trees quiz due tomorrow</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

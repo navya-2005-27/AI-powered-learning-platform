@@ -1,0 +1,95 @@
+{
+  "streamSkills": {
+    "CSE": [
+      {"name":"Data Structures","proficiency":"Advanced","priority":"Core"},
+      {"name":"Algorithms","proficiency":"Advanced","priority":"Core"},
+      {"name":"System Design","proficiency":"Intermediate","priority":"Core"},
+      {"name":"Database Management","proficiency":"Intermediate","priority":"Core"},
+      {"name":"Operating Systems","proficiency":"Intermediate","priority":"Core"},
+      {"name":"Computer Networks","proficiency":"Intermediate","priority":"Important"},
+      {"name":"Web Development","proficiency":"Intermediate","priority":"Important"},
+      {"name":"Python","proficiency":"Advanced","priority":"Important"},
+      {"name":"Java","proficiency":"Intermediate","priority":"Important"},
+      {"name":"Git","proficiency":"Intermediate","priority":"Important"},
+      {"name":"Cloud Computing","proficiency":"Beginner","priority":"Emerging"},
+      {"name":"DevOps","proficiency":"Beginner","priority":"Emerging"}
+    ],
+    "ECE": [
+      {"name":"Digital Electronics","proficiency":"Advanced","priority":"Core"},
+      {"name":"Embedded Systems","proficiency":"Advanced","priority":"Core"},
+      {"name":"VLSI Design","proficiency":"Intermediate","priority":"Core"},
+      {"name":"Signal Processing","proficiency":"Intermediate","priority":"Core"},
+      {"name":"Microcontrollers","proficiency":"Intermediate","priority":"Important"},
+      {"name":"IoT","proficiency":"Intermediate","priority":"Emerging"},
+      {"name":"RTOS","proficiency":"Beginner","priority":"Important"},
+      {"name":"Communication Systems","proficiency":"Intermediate","priority":"Core"},
+      {"name":"PCB Design","proficiency":"Beginner","priority":"Important"},
+      {"name":"MATLAB","proficiency":"Intermediate","priority":"Important"}
+    ],
+    "Mechanical": [
+      {"name":"Thermodynamics","proficiency":"Advanced","priority":"Core"},
+      {"name":"Fluid Mechanics","proficiency":"Advanced","priority":"Core"},
+      {"name":"CAD/CAM","proficiency":"Intermediate","priority":"Core"},
+      {"name":"FEA","proficiency":"Intermediate","priority":"Important"},
+      {"name":"Manufacturing","proficiency":"Intermediate","priority":"Core"},
+      {"name":"Materials Science","proficiency":"Intermediate","priority":"Important"},
+      {"name":"SolidWorks","proficiency":"Intermediate","priority":"Important"},
+      {"name":"MATLAB","proficiency":"Beginner","priority":"Important"},
+      {"name":"3D Printing","proficiency":"Beginner","priority":"Emerging"},
+      {"name":"Robotics","proficiency":"Beginner","priority":"Emerging"}
+    ],
+    "Civil": [
+      {"name":"Structural Analysis","proficiency":"Advanced","priority":"Core"},
+      {"name":"AutoCAD","proficiency":"Intermediate","priority":"Core"},
+      {"name":"Concrete Design","proficiency":"Intermediate","priority":"Core"},
+      {"name":"Surveying","proficiency":"Intermediate","priority":"Core"},
+      {"name":"Geotechnical Engineering","proficiency":"Intermediate","priority":"Important"},
+      {"name":"Environmental Engineering","proficiency":"Beginner","priority":"Important"},
+      {"name":"Project Management","proficiency":"Beginner","priority":"Important"},
+      {"name":"Primavera","proficiency":"Beginner","priority":"Important"},
+      {"name":"BIM","proficiency":"Beginner","priority":"Emerging"},
+      {"name":"GIS","proficiency":"Beginner","priority":"Emerging"}
+    ],
+    "AI-DS": [
+      {"name":"Machine Learning","proficiency":"Advanced","priority":"Core"},
+      {"name":"Deep Learning","proficiency":"Intermediate","priority":"Core"},
+      {"name":"Python","proficiency":"Advanced","priority":"Core"},
+      {"name":"Statistics","proficiency":"Advanced","priority":"Core"},
+      {"name":"NLP","proficiency":"Intermediate","priority":"Important"},
+      {"name":"Computer Vision","proficiency":"Intermediate","priority":"Important"},
+      {"name":"TensorFlow","proficiency":"Intermediate","priority":"Important"},
+      {"name":"SQL","proficiency":"Intermediate","priority":"Important"},
+      {"name":"Big Data","proficiency":"Beginner","priority":"Emerging"},
+      {"name":"MLOps","proficiency":"Beginner","priority":"Emerging"}
+    ]
+  },
+  "courseRecommendations": {
+    "Data Structures": {"courseId":1,"title":"Data Structures & Algorithms","url":"courses.html"},
+    "Algorithms": {"courseId":1,"title":"Data Structures & Algorithms","url":"courses.html"},
+    "Machine Learning": {"courseId":2,"title":"Machine Learning A-Z","url":"courses.html"},
+    "Deep Learning": {"courseId":8,"title":"Deep Learning with Python","url":"courses.html"},
+    "Web Development": {"courseId":3,"title":"Full Stack Web Development","url":"courses.html"},
+    "Digital Electronics": {"courseId":5,"title":"Digital Electronics Fundamentals","url":"courses.html"},
+    "Thermodynamics": {"courseId":6,"title":"Thermodynamics & Heat Transfer","url":"courses.html"},
+    "Structural Analysis": {"courseId":7,"title":"Structural Analysis","url":"courses.html"},
+    "NLP": {"courseId":13,"title":"Natural Language Processing","url":"courses.html"},
+    "Computer Networks": {"courseId":9,"title":"Computer Networks","url":"courses.html"},
+    "VLSI Design": {"courseId":10,"title":"VLSI Design","url":"courses.html"},
+    "Embedded Systems": {"courseId":15,"title":"Embedded Systems","url":"courses.html"},
+    "Fluid Mechanics": {"courseId":11,"title":"Fluid Mechanics","url":"courses.html"},
+    "Operating Systems": {"courseId":14,"title":"Operating Systems","url":"courses.html"},
+    "System Design": {"courseId":3,"title":"Full Stack Web Development","url":"courses.html"},
+    "Python": {"courseId":2,"title":"Machine Learning A-Z","url":"courses.html"}
+  },
+  "careerPaths": [
+    {"title":"Software Development Engineer","streams":["CSE"],"requiredSkills":["Data Structures","Algorithms","System Design","Python","Git"],"averageSalary":"12-25 LPA"},
+    {"title":"Data Scientist","streams":["AI-DS","CSE"],"requiredSkills":["Machine Learning","Python","Statistics","SQL","Deep Learning"],"averageSalary":"10-22 LPA"},
+    {"title":"VLSI Design Engineer","streams":["ECE"],"requiredSkills":["VLSI Design","Digital Electronics","Verilog","FPGA"],"averageSalary":"8-18 LPA"},
+    {"title":"Embedded Systems Engineer","streams":["ECE"],"requiredSkills":["Embedded Systems","Microcontrollers","RTOS","C/C++"],"averageSalary":"6-14 LPA"},
+    {"title":"Mechanical Design Engineer","streams":["Mechanical"],"requiredSkills":["CAD/CAM","SolidWorks","FEA","Manufacturing"],"averageSalary":"5-12 LPA"},
+    {"title":"Structural Engineer","streams":["Civil"],"requiredSkills":["Structural Analysis","AutoCAD","Concrete Design","Project Management"],"averageSalary":"5-10 LPA"},
+    {"title":"ML Engineer","streams":["AI-DS"],"requiredSkills":["Deep Learning","TensorFlow","Python","MLOps"],"averageSalary":"15-35 LPA"},
+    {"title":"DevOps Engineer","streams":["CSE"],"requiredSkills":["Cloud Computing","DevOps","Linux","Docker","CI/CD"],"averageSalary":"10-22 LPA"},
+    {"title":"Full Stack Developer","streams":["CSE"],"requiredSkills":["Web Development","JavaScript","React","Node.js","Database Management"],"averageSalary":"8-20 LPA"}
+  ]
+}

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SkillForge AI Assistant</title>
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* BODY */
+body {
+  display: flex;
+  background: #020617;
+  color: white;
+  height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  background: #020617;
+  border-right: 1px solid rgba(56,189,248,0.2);
+  padding: 20px;
+}
+
+.sidebar h2 {
+  color: #38BDF8;
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sidebar li.active {
+  background: rgba(56,189,248,0.2);
+  color: #38BDF8;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* CENTER JARVIS UI */
+.jarvis-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* PARTICLES BACKGROUND */
+.jarvis-center::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(56,189,248,0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: moveBg 20s linear infinite;
+}
+
+@keyframes moveBg {
+  from { transform: translate(0,0); }
+  to { transform: translate(-100px,-100px); }
+}
+
+/* AI CORE */
+.ai-core {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #38BDF8, transparent);
+  box-shadow: 0 0 40px #38BDF8;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 20px #38BDF8; }
+  50% { transform: scale(1.1); box-shadow: 0 0 60px #38BDF8; }
+  100% { transform: scale(1); box-shadow: 0 0 20px #38BDF8; }
+}
+
+/* CHAT AREA */
+.chat-container {
+  height: 300px;
+  border-top: 1px solid rgba(56,189,248,0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+/* MESSAGES */
+.messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.message {
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  max-width: 70%;
+  animation: fadeIn 0.3s ease;
+}
+
+.user {
+  background: #1e293b;
+  align-self: flex-end;
+}
+
+.ai {
+  background: rgba(56,189,248,0.2);
+  border-left: 3px solid #38BDF8;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+/* SUGGESTIONS */
+.suggestions {
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.suggestions button {
+  background: rgba(56,189,248,0.2);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 20px;
+  color: #38BDF8;
+  cursor: pointer;
+}
+
+/* INPUT */
+.input-area {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid rgba(56,189,248,0.2);
+}
+
+.input-area input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #0f172a;
+  color: white;
+}
+
+.input-area button {
+  margin-left: 10px;
+  background: #38BDF8;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* TYPING */
+.typing {
+  font-size: 12px;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>SkillForge</h2>
+  <ul>
+    <li>Dashboard</li>
+    <li>Courses</li>
+    <li class="active">AI Assistant</li>
+    <li>Profile</li>
+  </ul>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- CENTER UI -->
+  <div class="jarvis-center">
+    <div class="ai-core"></div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat-container">
+
+    <div class="messages" id="messages"></div>
+
+    <!-- SUGGESTIONS -->
+    <div class="suggestions">
+      <button onclick="quickMsg('Explain this topic')">Explain topic</button>
+      <button onclick="quickMsg('Give me notes')">Give notes</button>
+      <button onclick="quickMsg('Recommend next course')">Next course</button>
+      <button onclick="quickMsg('Generate quiz')">Generate quiz</button>
+    </div>
+
+    <!-- INPUT -->
+    <div class="input-area">
+      <input id="input" placeholder="Ask about your course, PDFs, videos, or career..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const messages = document.getElementById("messages");
+
+/* ALLOWED TOPICS */
+const allowedKeywords = [
+  "course", "dsa", "data", "algorithm", "ai", "pdf",
+  "video", "learning", "placement", "career", "topic"
+];
+
+/* ADD MESSAGE */
+function addMessage(text, type) {
+  const msg = document.createElement("div");
+  msg.classList.add("message", type);
+  msg.innerHTML = text;
+  messages.appendChild(msg);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+/* TYPING */
+function showTyping() {
+  const typing = document.createElement("div");
+  typing.classList.add("typing");
+  typing.id = "typing";
+  typing.innerText = "AI is thinking...";
+  messages.appendChild(typing);
+}
+
+/* REMOVE TYPING */
+function removeTyping() {
+  const t = document.getElementById("typing");
+  if (t) t.remove();
+}
+
+/* AI RESPONSE LOGIC */
+function generateResponse(input) {
+  input = input.toLowerCase();
+
+  const isAllowed = allowedKeywords.some(word => input.includes(word));
+
+  if (!isAllowed) {
+    return "I am your SkillForge AI assistant. I can help only with your learning and career inside this platform.";
+  }
+
+  if (input.includes("quiz")) {
+    return `
+    📌 Quiz:
+    1. What is a stack?
+    a) FIFO
+    b) LIFO ✅
+    c) Tree
+    d) Graph
+    `;
+  }
+
+  if (input.includes("notes")) {
+    return `
+    📚 Notes:
+    - Data Structures organize data
+    - Arrays, Linked Lists, Stacks
+    - Improves efficiency
+    `;
+  }
+
+  if (input.includes("course")) {
+    return `
+    🎯 Recommended Course:
+    - Data Structures & Algorithms
+    - Practice on LeetCode
+    - Build projects
+    `;
+  }
+
+  return `
+  📘 Explanation:
+  - This topic is important for placements
+  - Focus on concepts + practice
+  - Revise regularly
+  `;
+}
+
+/* SEND MESSAGE */
+function sendMessage() {
+  const input = document.getElementById("input");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  showTyping();
+
+  setTimeout(() => {
+    removeTyping();
+    const response = generateResponse(text);
+    addMessage(response, "ai");
+  }, 1000);
+}
+
+/* QUICK MESSAGE */
+function quickMsg(text) {
+  document.getElementById("input").value = text;
+  sendMessage();
+}
+</script>
+
+</body>
+</html>
